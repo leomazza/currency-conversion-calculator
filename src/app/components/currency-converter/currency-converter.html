@@ -1,0 +1,64 @@
+@if (isLoading) {
+<p><em>Loading, please wait</em></p>
+} @else if(fromCurrency?.name && toCurrency?.name ) {
+<p>
+  {{ fromCurrencyValue }} {{ fromCurrency?.name }} =
+  <strong>{{ toCurrencyValue }} {{ toCurrency?.name }}</strong>
+</p>
+} @else {
+<p>Please select both currencies</p>
+}
+
+<div>
+  <div class="inline-grid">
+    <mat-form-field>
+      <mat-label>From</mat-label>
+      <mat-select [(value)]="fromCurrency" (selectionChange)="onFromCurrencyChange()">
+        @for (currency of currencies; track currency) {
+        <mat-option [value]="currency"
+          ><strong>{{ currency.short_code }} {{ currency.symbol }}</strong> -
+          {{ currency.name }}</mat-option
+        >
+        }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field>
+      <input
+        matInput
+        type="number"
+        id="fromInput"
+        [(ngModel)]="fromCurrencyValue"
+        (input)="onFromCurrencyValueChange()"
+      />
+    </mat-form-field>
+  </div>
+
+  <mat-icon
+    aria-hidden="false"
+    aria-label="Currency exchange icon"
+    fontIcon="currency_exchange"
+  ></mat-icon>
+
+  <div class="inline-grid">
+    <mat-form-field>
+      <mat-label>To</mat-label>
+      <mat-select [(value)]="toCurrency" (selectionChange)="onToCurrencyChange()">
+        @for (currency of currencies; track currency) {
+        <mat-option [value]="currency"
+          ><strong>{{ currency.short_code }} {{ currency.symbol }}</strong> -
+          {{ currency.name }}</mat-option
+        >
+        }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field>
+      <input
+        matInput
+        type="number"
+        id="toInput"
+        [(ngModel)]="toCurrencyValue"
+        (input)="onToCurrencyValueChange()"
+      />
+    </mat-form-field>
+  </div>
+</div>
