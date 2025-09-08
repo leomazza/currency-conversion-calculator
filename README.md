@@ -2,6 +2,20 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.2.2.
 
+## Development environment setup
+Install node v24.7.0 from `https://nodejs.org/en/download/current`.
+This project is using npm v11.5.1.
+
+To install Angular CLI run: 
+```bash
+npm install -g @angular/cli@20.2.2
+```
+
+To install all dependencies run: 
+```bash
+npm install
+```
+
 ## Development server
 
 To start a local development server, run:
