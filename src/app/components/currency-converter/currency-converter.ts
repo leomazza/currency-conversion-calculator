@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, SimpleChanges } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -13,7 +13,9 @@ import { CurrencyExchangeService } from '../../services/currency-exchange.servic
   templateUrl: './currency-converter.html',
   styleUrl: './currency-converter.scss',
 })
-export class CurrencyConverter {
+export class CurrencyConverter implements OnInit {
+  private service = inject(CurrencyExchangeService);
+
   currencies: Currency[] = [];
   exchangeRate = 0;
   fromCurrency: Currency | undefined;
@@ -24,7 +26,7 @@ export class CurrencyConverter {
   currencyChanged: 'from' | 'to' | '' = '';
   isLoading = false;
 
-  constructor(private service: CurrencyExchangeService) {
+  ngOnInit(): void {
     this.service.getCurrencies().subscribe((currencies) => {
       this.currencies = currencies;
     });
@@ -36,7 +38,6 @@ export class CurrencyConverter {
 
   onFromCurrencyValueChange(): void {
     this.toCurrencyValue = this.fromCurrencyValue * this.exchangeRate;
-    // this.toCurrencyValue = Number((this.fromCurrencyValue * this.exchangeRate).toFixed(2));
     document.getElementById('fromInput')?.focus();
   }
 
@@ -46,7 +47,6 @@ export class CurrencyConverter {
 
   onToCurrencyValueChange(): void {
     this.fromCurrencyValue = this.toCurrencyValue / this.exchangeRate;
-    // this.fromCurrencyValue = Number((this.toCurrencyValue / this.exchangeRate).toFixed(2));
     document.getElementById('toInput')?.focus();
   }
 
